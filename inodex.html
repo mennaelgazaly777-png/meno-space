@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>MENO SPACE</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:#101010;color:#f3f3f3;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:20px}
+    .wrap{width:min(100%,430px)} .brand{text-align:center;margin-bottom:22px}.brand h1{font-size:42px;letter-spacing:5px;margin:0;color:#fff}.brand p{color:#aaa;margin:8px 0}
+    .card{background:#1b1b1b;border:1px solid #333;border-radius:18px;padding:22px;box-shadow:0 16px 50px #0008}
+    h2{margin:0 0 18px;font-size:21px} label{display:block;color:#ccc;margin:13px 0 7px;font-size:14px}
+    input{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#101010;color:#fff;font-size:15px;outline:none}
+    input:focus{border-color:#aaa} .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    button{border:0;border-radius:10px;padding:13px;font-size:15px;cursor:pointer;font-weight:bold}
+    .primary{background:#eee;color:#111}.secondary{background:#333;color:#fff}
+    #status{min-height:24px;color:#ddd;font-size:13px;line-height:1.7;margin-top:14px}
+    .note{font-size:12px;color:#999;line-height:1.8;margin-top:18px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand"><h1>MENO</h1><p>مساحتك للتواصل</p></header>
+    <section class="card">
+      <h2>إنشاء حساب أو تسجيل الدخول</h2>
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
+      <div class="actions">
+        <button class="primary" id="signup">إنشاء حساب</button>
+        <button class="secondary" id="login">تسجيل الدخول</button>
+      </div>
+      <div id="status" role="status">أضيفي إعدادات Firebase في المكان المحدد داخل الملف أولاً.</div>
+      <p class="note">هذه نسخة بداية لربط الحسابات. لا تشاركي كلمة مرورك مع أي شخص. الرسائل والمنشورات ليست مفعّلة في هذه النسخة بعد.</p>
+    </section>
+  </main>
+
+ <script type="module">
+    // الخطوة المطلوبة: استبدلي القيم التجريبية هنا بالقيم المنسوخة من Firebase > Project settings > Your apps > Config.
+    const firebaseConfig = {
+      apiKey: "AIzaSyDFI0cChnILUxay3dMCLwb_eUtN1HaQht4",
+      authDomain: "meno-e00ee.firebaseapp.com",
+      projectId: "meno-e00ee",
+      storageBucket: "meno-e00ee.firebasestorage.app",
+      messagingSenderId: "826158858910",
+      appId: "1:826158858910:web:da20ee6202181a1a51f18f"
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      onAuthStateChanged, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const statusBox = document.getElementById("status");
+    const emailBox = document.getElementById("email");
+    const passwordBox = document.getElementById("password");
+    const show = (message) => statusBox.textContent = message;
+
+    const configReady = Object.values(firebaseConfig).every(
+      value => typeof value === "string" && value.length > 0 && !value.startsWith("PASTE_")
+    );
+
+    let auth = null;
+    if (configReady) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      onAuthStateChanged(auth, user => {
+        if (user) show("تم تسجيل الدخول بنجاح: " + user.email);
+        document.getElementById("user-home").style.display = "block";
+        document.getElementById("user-email").textContent = user.email;
+        else {
+  document.getElementById("user-home").style.display = "none";
+  show("أنتِ غير مسجلة الدخول حالياً.");
+}
+      });
+    }
+
+    function getCredentials() {
+      const email = emailBox.value.trim();
+      const password = passwordBox.value;
+      if (!email || !password) throw new Error("اكتبي البريد الإلكتروني وكلمة المرور أولاً.");
+      if (password.length < 6) throw new Error("كلمة المرور لازم تكون 6 أحرف على الأقل.");
+      return { email, password };
+    }
+
+    document.getElementById("signup").addEventListener("click", async () => {
+      try {
+        if (!auth) throw new Error("إعدادات Firebase لم تُضف بعد. أضيفي بيانات Config في أعلى هذا الملف.");
+        const { email, password } = getCredentials();
+        await createUserWithEmailAndPassword(auth, email, password);
+        show("تم إنشاء الحساب بنجاح.");
+      } catch (error) { show(error.message); }
+    });
+
+    document.getElementById("login").addEventListener("click", async () => {
+      try {
+        if (!auth) throw new Error("إعدادات Firebase لم تُضف بعد. أضيفي بيانات Config في أعلى هذا الملف.");
+        const { email, password } = getCredentials();
+        await signInWithEmailAndPassword(auth, email, password);
+        show("تم تسجيل الدخول بنجاح.");
+      } catch (error) { show(error.message); }
+    });
+ 
+
+document.getElementById("logout-btn").addEventListener("click", async () => {
+  await signOut(auth);
+  show("تم تسجيل الخروج.");
+});
+  </script>
+  <div id="user-home" style="display:none; text-align:center; padding:30px;">
+  <h1>أهلاً بيك في MENO SPACE ❤️</h1>
+  <p id="user-email"></p>
+  <button id="logout-btn">تسجيل الخروج</button>
+</div>
+</body>
+</html>
