@@ -1,102 +1,172 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
-  <title>MENO SPACE</title>
-  <style>
-    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:#101010;color:#f3f3f3;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:20px}
-    .wrap{width:min(100%,430px)} .brand{text-align:center;margin-bottom:22px}.brand h1{font-size:42px;letter-spacing:5px;margin:0;color:#fff}.brand p{color:#aaa;margin:8px 0}
-    .card{background:#1b1b1b;border:1px solid #333;border-radius:18px;padding:22px;box-shadow:0 16px 50px #0008}
-    h2{margin:0 0 18px;font-size:21px} label{display:block;color:#ccc;margin:13px 0 7px;font-size:14px}
-    input{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#101010;color:#fff;font-size:15px;outline:none}
-    input:focus{border-color:#aaa} .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-    button{border:0;border-radius:10px;padding:13px;font-size:15px;cursor:pointer;font-weight:bold}
-    .primary{background:#eee;color:#111}.secondary{background:#333;color:#fff}
-    #status{min-height:24px;color:#ddd;font-size:13px;line-height:1.7;margin-top:14px}
-    .note{font-size:12px;color:#999;line-height:1.8;margin-top:18px}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><title>MENO SPACE</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--line:#343434;--muted:#aaa;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}
+button,input,textarea{font:inherit}button{border:0;border-radius:10px;padding:11px 14px;background:#eee;color:#111;font-weight:bold;cursor:pointer}
+button.secondary{background:#333;color:#fff}button.danger{background:#592929;color:#fff}button:disabled{opacity:.5;cursor:not--allowed}
+input,textarea{width:100%;padding:12px;border:1px solid #444;border-radius:10px;background:#101010;color:#fff;margin:6px 0 12px}
+textarea{min-height:85px;resize:vertical}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.wrap{max-width:760px;margin:auto;padding:18px}
+.brand{text-align:center;margin:24px 0}.brand h1{font-size:42px;letter-spacing:5px;margin:0}.brand p{color:var(--muted)}
+.panel,.post{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0}
+h2,h3{margin:5px 0 14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}nav button{flex:1;min-width:90px}
+nav button.active{background:#aaa;color:#111}.posthead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.postbody{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{padding:8px 11px;font-size:13px}.comment{border-top:1px solid #333;padding:9px 0;font-size:14px}
+.small{font-size:12px}.status{min-height:22px;color:#ddd;line-height:1.7}.tab{display:none}.tab.active{display:block}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.topline strong{letter-spacing:2px}
+@media(max-width:520px){.wrap{padding:12px}.panel,.post{padding:14px}.brand h1{font-size:36px}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="brand"><h1>MENO</h1><p>مساحتك للتواصل</p></header>
-    <section class="card">
-      <h2>إنشاء حساب أو تسجيل الدخول</h2>
-      <label for="email">البريد الإلكتروني</label>
-      <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
-      <label for="password">كلمة المرور</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
-      <div class="actions">
-        <button class="primary" id="signup">إنشاء حساب</button>
-        <button class="secondary" id="login">تسجيل الدخول</button>
-      </div>
-      <div id="status" role="status">أضيفي إعدادات Firebase في المكان المحدد داخل الملف أولاً.</div>
-      <p class="note">هذه نسخة بداية لربط الحسابات. لا تشاركي كلمة مرورك مع أي شخص. الرسائل والمنشورات ليست مفعّلة في هذه النسخة بعد.</p>
-    </section>
-  </main>
+<div class="wrap">
+<header class="brand"><h1>MENO</h1><p>مساحتك للتواصل</p></header>
 
- <script type="module">
-    // الخطوة المطلوبة: استبدلي القيم التجريبية هنا بالقيم المنسوخة من Firebase > Project settings > Your apps > Config.
-    const firebaseConfig = {
-      apiKey: "AIzaSyDFI0cChnILUxay3dMCLwb_eUtN1HaQht4",
-      authDomain: "meno-e00ee.firebaseapp.com",
-      projectId: "meno-e00ee",
-      storageBucket: "meno-e00ee.firebasestorage.app",
-      messagingSenderId: "826158858910",
-      appId: "1:826158858910:web:da20ee6202181a1a51f18f"
-    };
+<section id="auth-panel" class="panel">
+<h2 id="auth-title">أهلاً بيك في MENO SPACE</h2>
+<label>الاسم الظاهر</label><input id="display-name" maxlength="35" placeholder="اسمك داخل التطبيق">
+<label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+<label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
+<div class="row"><button id="signup">إنشاء حساب</button><button id="login" class="secondary">تسجيل الدخول</button></div>
+<button id="reset" class="secondary" style="width:100%;margin-top:8px">إرسال رابط استعادة كلمة المرور</button>
+<p id="auth-status" class="status" role="status"></p>
+<p class="muted">استخدمي اسمًا ظاهرًا فقط، ولا تضعي عنوانك أو رقم هاتفك أو بياناتك الخاصة في النبذة أو المنشورات.</p>
+</section>
 
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import {
-      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      onAuthStateChanged, signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+<section id="app" class="hidden">
+<div class="topline"><strong>MENO SPACE</strong><div class="row" style="flex:0 0 auto"><button id="lang" class="secondary">English</button><button id="logout" class="secondary">خروج</button></div></div>
+<nav>
+<button data-tab="feed" class="active">الرئيسية</button><button data-tab="friends">الأصدقاء</button><button data-tab="messages">الرسائل</button><button data-tab="profile">ملفي</button>
+</nav>
+<p id="app-status" class="status" role="status"></p>
 
-    const statusBox = document.getElementById("status");
-    const emailBox = document.getElementById("email");
-    const passwordBox = document.getElementById("password");
-    const show = (message) => statusBox.textContent = message;
+<div id="tab-feed" class="tab active">
+<div class="panel"><h3>اكتبي منشورًا</h3><textarea id="post-text" maxlength="1500" placeholder="شاركي فكرة أو لحظة..."></textarea><button id="publish">نشر</button></div>
+<div id="feed-list"></div>
+</div>
 
-    const configReady = Object.values(firebaseConfig).every(
-      value => typeof value === "string" && value.length > 0 && !value.startsWith("PASTE_")
-    );
+<div id="tab-friends" class="tab">
+<div class="panel"><h3>العثور على عضو</h3><p class="muted">ابحثي بالاسم الظاهر. لا تستخدمي معلومات شخصية للتعريف بنفسك.</p><input id="user-search" maxlength="35" placeholder="اكتبي الاسم الظاهر"><button id="search-users">بحث</button><div id="search-results"></div></div>
+<div class="panel"><h3>طلبات الصداقة</h3><div id="requests-list"></div></div>
+<div class="panel"><h3>أصدقائي</h3><div id="friends-list"></div></div>
+</div>
 
-    let auth = null;
-    if (configReady) {
-      const app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      onAuthStateChanged(auth, user => {
-        if (user) show("تم تسجيل الدخول بنجاح: " + user.email);
-        else show("أنتِ غير مسجلة الدخول حالياً.");
-      });
-    }
+<div id="tab-messages" class="tab">
+<div class="panel"><h3>الرسائل الخاصة</h3><p class="muted">المراسلة متاحة بين الأصدقاء المقبولين فقط. لا تشاركي بيانات حساسة.</p><div id="chat-friends"></div><div id="chat-area" class="hidden"><h3 id="chat-title"></h3><div id="chat-list"></div><textarea id="message-text" maxlength="2000" placeholder="اكتبي رسالة"></textarea><button id="send-message">إرسال</button></div></div>
+</div>
 
-    function getCredentials() {
-      const email = emailBox.value.trim();
-      const password = passwordBox.value;
-      if (!email || !password) throw new Error("اكتبي البريد الإلكتروني وكلمة المرور أولاً.");
-      if (password.length < 6) throw new Error("كلمة المرور لازم تكون 6 أحرف على الأقل.");
-      return { email, password };
-    }
+<div id="tab-profile" class="tab">
+<div class="panel"><h3>ملفي الشخصي</h3><label>الاسم الظاهر</label><input id="profile-name" maxlength="35"><label>نبذة قصيرة</label><textarea id="profile-bio" maxlength="180" placeholder="نبذة غير حساسة عنك"></textarea><button id="save-profile">حفظ التعديلات</button></div>
+<div class="panel"><h3>الحظر والإبلاغ</h3><p class="muted">يمكنك حظر عضو من ملفه أو الإبلاغ عن منشور عبر زر الإبلاغ الموجود أسفل المنشور.</p><div id="blocked-list"></div></div>
+</div>
+</section>
+</div>
 
-    document.getElementById("signup").addEventListener("click", async () => {
-      try {
-        if (!auth) throw new Error("إعدادات Firebase لم تُضف بعد. أضيفي بيانات Config في أعلى هذا الملف.");
-        const { email, password } = getCredentials();
-        await createUserWithEmailAndPassword(auth, email, password);
-        show("تم إنشاء الحساب بنجاح.");
-      } catch (error) { show(error.message); }
-    });
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,onSnapshot,serverTimestamp,getDocs,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-    document.getElementById("login").addEventListener("click", async () => {
-      try {
-        if (!auth) throw new Error("إعدادات Firebase لم تُضف بعد. أضيفي بيانات Config في أعلى هذا الملف.");
-        const { email, password } = getCredentials();
-        await signInWithEmailAndPassword(auth, email, password);
-        show("تم تسجيل الدخول بنجاح.");
-      } catch (error) { show(error.message); }
-    });
-  </script>
-</body>
-</html>
+/* Firebase web config: استبدلي القيم أدناه ببيانات مشروعك من Firebase Console. */
+const firebaseConfig = {
+  apiKey: "AIzaSyDFI0cChnILUxay3dMCLwb_eUtN1HaQht4",
+  authDomain: "meno-e00ee.firebaseapp.com",
+  projectId: "meno-e00ee",
+  storageBucket: "meno-e00ee.firebasestorage.app",
+  messagingSenderId: "826158858910",
+  appId: "1:826158858910:web:da20ee6202181a1a51f18f"
+};
+
+const $=id=>document.getElementById(id);
+const authPanel=$("auth-panel"),appView=$("app");
+let auth,db,currentUser=null,activeChat=null,unsubFeed=null,unsubChat=null,english=false;
+const say=(id,msg)=>$(id).textContent=msg;
+const ready=Object.values(firebaseConfig).every(v=>v && !v.startsWith("PASTE_"));
+if(!ready){say("auth-status","أضيفي بيانات Firebase الحقيقية داخل firebaseConfig أولاً.");}
+else{
+ const fb=initializeApp(firebaseConfig);auth=getAuth(fb);db=getFirestore(fb);
+}
+
+function escapeText(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function chatId(a,b){return [a,b].sort().join("_");}
+function showTab(name){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));
+ $("tab-"+name).classList.add("active");
+ if(name==="friends"){loadRequests();loadFriends();}
+ if(name==="messages")loadChatFriends();
+ if(name==="profile")loadBlocked();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+
+async function ensureUser(user,name=""){
+ const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
+ if(!snap.exists()) await setDoc(ref,{uid:user.uid,displayName:(name||user.displayName||"عضو جديد").trim().slice(0,35),bio:"",createdAt:serverTimestamp()});
+}
+$("signup").onclick=async()=>{
+ try{if(!auth)throw Error("إعداد Firebase غير مكتمل.");const name=$("display-name").value.trim();if(!name)throw Error("اكتبي الاسم الظاهر أولاً.");const cred=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await updateProfile(cred.user,{displayName:name});await ensureUser(cred.user,name);say("auth-status","تم إنشاء الحساب.");}
+ catch(e){say("auth-status",friendly(e));}
+};
+$("login").onclick=async()=>{
+ try{if(!auth)throw Error("إعداد Firebase غير مكتمل.");await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);say("auth-status","تم تسجيل الدخول.");}
+ catch(e){say("auth-status",friendly(e));}
+};
+$("reset").onclick=async()=>{
+ try{if(!auth)throw Error("إعداد Firebase غير مكتمل.");const email=$("email").value.trim();if(!email)throw Error("اكتبي البريد الإلكتروني أولاً.");await sendPasswordResetEmail(auth,email);say("auth-status","لو البريد مسجل، هيوصلك رابط استعادة كلمة المرور.");}
+ catch(e){say("auth-status",friendly(e));}
+};
+$("logout").onclick=async()=>{if(auth)await signOut(auth);};
+function friendly(e){const m=e?.code||e?.message||"حدث خطأ";const map={"auth/email-already-in-use":"البريد مستخدم بالفعل. جرّبي تسجيل الدخول.","auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.","auth/weak-password":"كلمة المرور يجب أن تكون 6 أحرف على الأقل.","auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.","permission-denied":"صلاحيات قاعدة البيانات لا تسمح بهذه العملية. راجعي firestore.rules."};return map[m]||m;}
+if(auth)onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(user){authPanel.classList.add("hidden");appView.classList.remove("hidden");await ensureUser(user);const p=await getDoc(doc(db,"users",user.uid));$("profile-name").value=p.data()?.displayName||user.displayName||"";$("profile-bio").value=p.data()?.bio||"";loadFeed();}
+ else{authPanel.classList.remove("hidden");appView.classList.add("hidden");if(unsubFeed)unsubFeed();if(unsubChat)unsubChat();}
+});
+
+async function loadFeed(){
+ if(unsubFeed)unsubFeed();
+ const q=query(collection(db,"posts"),orderBy("createdAt","desc"),limit(40));
+ unsubFeed=onSnapshot(q,snap=>{const box=$("feed-list");box.innerHTML="";snap.forEach(d=>{const p=d.data();const el=document.createElement("article");el.className="post";el.innerHTML=`<div class="posthead"><strong>${escapeText(p.authorName||"عضو")}</strong><span class="muted small">${p.createdAt?.toDate?.().toLocaleString("ar-EG")||"الآن"}</span></div><p class="postbody">${escapeText(p.text)}</p><div class="actions"><button class="secondary like">إعجاب (${p.likesCount||0})</button><button class="secondary report">إبلاغ</button>${p.uid===currentUser.uid?'<button class="danger delete">حذف</button>':''}</div><div class="comments"></div><input class="comment-input" maxlength="500" placeholder="اكتبي تعليقًا"><button class="secondary add-comment">إرسال تعليق</button>`;el.querySelector(".like").onclick=()=>toggleLike(d.id);el.querySelector(".report").onclick=()=>reportPost(d.id,p.uid);el.querySelector(".delete")?.addEventListener("click",()=>deletePost(d.id));el.querySelector(".add-comment").onclick=()=>addComment(d.id,el.querySelector(".comment-input").value);box.appendChild(el);loadComments(d.id,el.querySelector(".comments"));});if(snap.empty)box.innerHTML='<p class="muted">لسه مفيش منشورات. ابدئي بأول منشور.</p>';},e=>say("app-status",friendly(e)));
+}
+$("publish").onclick=async()=>{
+ try{const text=$("post-text").value.trim();if(!text)throw Error("اكتبي نص المنشور.");await addDoc(collection(db,"posts"),{uid:currentUser.uid,authorName:$("profile-name").value||currentUser.displayName||"عضو",text,likesCount:0,createdAt:serverTimestamp()});$("post-text").value="";say("app-status","تم نشر المنشور.");}
+ catch(e){say("app-status",friendly(e));}
+};
+async function toggleLike(postId){
+ const ref=doc(db,"posts",postId,"likes",currentUser.uid);
+ try{const s=await getDoc(ref);if(s.exists())await deleteDoc(ref);else await setDoc(ref,{uid:currentUser.uid,createdAt:serverTimestamp()});const post=doc(db,"posts",postId);await runTransaction(db,async tx=>{const p=await tx.get(post);if(p.exists())tx.update(post,{likesCount:Math.max(0,(p.data().likesCount||0)+(s.exists()?-1:1))});});}catch(e){say("app-status",friendly(e));}
+}
+function loadComments(postId,box){
+ const q=query(collection(db,"posts",postId,"comments"),orderBy("createdAt","asc"),limit(30));
+ onSnapshot(q,s=>{box.innerHTML="";s.forEach(d=>{const c=d.data(),div=document.createElement("div");div.className="comment";div.textContent=(c.authorName||"عضو")+": "+c.text;box.appendChild(div);});});
+}
+async function addComment(postId,text){try{if(!text.trim())throw Error("اكتبي التعليق أولاً.");await addDoc(collection(db,"posts",postId,"comments"),{uid:currentUser.uid,authorName:$("profile-name").value||"عضو",text:text.trim(),createdAt:serverTimestamp()});}catch(e){say("app-status",friendly(e));}}
+async function deletePost(id){if(!confirm("تحذفي المنشور؟"))return;try{await deleteDoc(doc(db,"posts",id));}catch(e){say("app-status",friendly(e));}}
+async function reportPost(postId,ownerUid){const reason=prompt("اكتبي سبب الإبلاغ باختصار:");if(!reason)return;try{await addDoc(collection(db,"reports"),{reporterUid:currentUser.uid,postId,ownerUid,reason:reason.slice(0,500),createdAt:serverTimestamp(),status:"new"});say("app-status","تم إرسال البلاغ للمراجعة.");}catch(e){say("app-status",friendly(e));}}
+
+$("save-profile").onclick=async()=>{try{const n=$("profile-name").value.trim();if(!n)throw Error("الاسم مطلوب.");await updateDoc(doc(db,"users",currentUser.uid),{displayName:n,bio:$("profile-bio").value.trim().slice(0,180)});await updateProfile(currentUser,{displayName:n});say("app-status","تم حفظ الملف الشخصي.");}catch(e){say("app-status",friendly(e));}};
+$("search-users").onclick=async()=>{
+ try{const term=$("user-search").value.trim().toLowerCase();if(term.length<2)throw Error("اكتبي حرفين على الأقل.");const snap=await getDocs(query(collection(db,"users"),limit(60)));const box=$("search-results");box.innerHTML="";snap.forEach(d=>{const u=d.data();if(u.uid!==currentUser.uid&&(u.displayName||"").toLowerCase().includes(term)){const div=document.createElement("div");div.className="comment";div.innerHTML=`<strong>${escapeText(u.displayName||"عضو")}</strong><p class="muted">${escapeText(u.bio||"")}</p><button class="secondary">إرسال طلب صداقة</button>`;div.querySelector("button").onclick=()=>sendRequest(u.uid);box.appendChild(div);}});if(!box.children.length)box.textContent="مفيش نتائج مطابقة.";}
+ catch(e){say("app-status",friendly(e));}
+};
+async function sendRequest(to){try{await setDoc(doc(db,"friendRequests",currentUser.uid+"_"+to),{from:currentUser.uid,to,status:"pending",createdAt:serverTimestamp()});say("app-status","تم إرسال طلب الصداقة.");}catch(e){say("app-status",friendly(e));}}
+async function loadRequests(){try{const s=await getDocs(query(collection(db,"friendRequests"),where("to","==",currentUser.uid),where("status","==","pending")));const box=$("requests-list");box.innerHTML="";for(const d of s.docs){const r=d.data(),u=await getDoc(doc(db,"users",r.from));const div=document.createElement("div");div.className="comment";div.textContent=(u.data()?.displayName||"عضو")+" ";const yes=document.createElement("button");yes.textContent="قبول";const no=document.createElement("button");no.textContent="رفض";no.className="secondary";yes.onclick=()=>acceptRequest(d.id,r.from);no.onclick=()=>rejectRequest(d.id);div.append(yes,no);box.appendChild(div);}if(!box.children.length)box.textContent="لا توجد طلبات جديدة.";}catch(e){say("app-status",friendly(e));}}
+async function acceptRequest(id,from){try{await setDoc(doc(db,"users",currentUser.uid,"friends",from),{uid:from,createdAt:serverTimestamp()});await updateDoc(doc(db,"friendRequests",id),{status:"accepted"});await setDoc(doc(db,"users",from,"friends",currentUser.uid),{uid:currentUser.uid,createdAt:serverTimestamp()});loadRequests();loadFriends();loadChatFriends();}catch(e){say("app-status",friendly(e));}}
+async function rejectRequest(id){try{await updateDoc(doc(db,"friendRequests",id),{status:"rejected"});loadRequests();}catch(e){say("app-status",friendly(e));}}
+async function loadFriends(){try{const s=await getDocs(collection(db,"users",currentUser.uid,"friends"));const box=$("friends-list");box.innerHTML="";for(const d of s.docs){const u=await getDoc(doc(db,"users",d.id));const div=document.createElement("div");div.className="comment";div.textContent=u.data()?.displayName||"عضو";box.appendChild(div);}if(!box.children.length)box.textContent="لسه مفيش أصدقاء.";}catch(e){say("app-status",friendly(e));}}
+async function loadChatFriends(){try{const s=await getDocs(collection(db,"users",currentUser.uid,"friends"));const box=$("chat-friends");box.innerHTML="";for(const d of s.docs){const u=await getDoc(doc(db,"users",d.id));const b=document.createElement("button");b.className="secondary";b.textContent=u.data()?.displayName||"عضو";b.onclick=()=>openChat(d.id,b.textContent);box.appendChild(b);}if(!box.children.length)box.textContent="أضيفي أصدقاء أولاً لبدء محادثة.";}catch(e){say("app-status",friendly(e));}}
+async function openChat(other,name){
+ activeChat=chatId(currentUser.uid,other);$("chat-area").classList.remove("hidden");$("chat-title").textContent="محادثة مع "+name;
+ const chatRef=doc(db,"chats",activeChat);const s=await getDoc(chatRef);if(!s.exists())await setDoc(chatRef,{participants:[currentUser.uid,other],createdAt:serverTimestamp()});
+ if(unsubChat)unsubChat();const q=query(collection(db,"chats",activeChat,"messages"),orderBy("createdAt","asc"),limit(100));
+ unsubChat=onSnapshot(q,snap=>{const box=$("chat-list");box.innerHTML="";snap.forEach(d=>{const m=d.data(),p=document.createElement("p");p.className="comment";p.textContent=(m.uid===currentUser.uid?"أنتِ: ":"العضو: ")+m.text;box.appendChild(p);});},e=>say("app-status",friendly(e)));
+}
+$("send-message").onclick=async()=>{try{const text=$("message-text").value.trim();if(!activeChat||!text)throw Error("اختاري صديقًا واكتبي رسالة.");await addDoc(collection(db,"chats",activeChat,"messages"),{uid:currentUser.uid,text,createdAt:serverTimestamp()});$("message-text").value="";}catch(e){say("app-status",friendly(e));}};
+async function loadBlocked(){try{const s=await getDocs(collection(db,"users",currentUser.uid,"blocks"));const box=$("blocked-list");box.innerHTML="";for(const d of s.docs){const u=await getDoc(doc(db,"users",d.id));const row=document.createElement("div");row.className="comment";row.textContent=u.data()?.displayName||"عضو محظور";const b=document.createElement("button");b.className="secondary";b.textContent="إلغاء الحظر";b.onclick=async()=>{await deleteDoc(doc(db,"users",currentUser.uid,"blocks",d.id));loadBlocked();};row.appendChild(b);box.appendChild(row);}if(!box.children.length)box.textContent="لا يوجد أعضاء محظورون.";}catch(e){say("app-status",friendly(e));}}
+$("lang").onclick=()=>{english=!english;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";$("lang").textContent=english?"العربية":"English";say("app-status",english?"Language direction changed. Some labels remain Arabic in this starter version.":"تم تغيير اتجاه الصفحة. بعض النصوص ما زالت بالعربية في النسخة الأولية.");};
+</script>
+</body></html>
